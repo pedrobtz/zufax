@@ -11,7 +11,16 @@ name: live.yaml
 permissions: read-all
 
 jobs:
+  changes:
+    uses: pedrobtz/r-actions/.github/workflows/changes.yml@v1
+    with:
+      name: live
+    # The labels (`ci:docs`, `ci:minimal`, `skip-ci:live`) are read there too:
+    # they report docs-only, so the jobs below need no label test of their own.
+
   containers:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-latest
     name: container (${{ matrix.name }})
     strategy:
@@ -67,6 +76,8 @@ jobs:
         run: docker run --rm ${{ matrix.args }} ${{ matrix.env }} zufax-live Rscript /tools/live/check.R
 
   kind:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -96,6 +107,8 @@ jobs:
           test "$(kubectl get pod zufax-live -o jsonpath='{.status.phase}')" = Succeeded
 
   python:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs-only != 'true' }}
     runs-on: ubuntu-latest
     defaults:
       run:
