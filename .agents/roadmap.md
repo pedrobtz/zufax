@@ -1,8 +1,8 @@
-# zufax — roadmap to 0.1.0 (first CRAN release)
+# zufax — roadmap to 0.1.0 (first release, on r-universe)
 
 Companion to [zufax-design.md](zufax-design.md), which is the source of truth for fact names, formulas and decisions. Section references (§) point there.
 
-Status: **final** — 2026-10-01 · Progress: Stages 0–9 and 11 done; Stage 10 waiting on the maintainer
+Status: **final** — 2026-10-01 · Progress: Stages 0–9 and 11 done; Stage 10 (r-universe release) open
 
 ---
 
@@ -257,22 +257,24 @@ Tests: recorded command outputs in `tests/testthat/fixtures/cmd/`, run on all OS
 
 ---
 
-## Stage 10 — CRAN release
+## Stage 10 — r-universe release
 
-**Goal:** 0.1.0 accepted on CRAN.
+**Goal:** 0.1.0 built and served from `main` on pedrobtz.r-universe.dev. The CRAN submission comes later, when the maintainer decides (`pkg-submit`).
+
+**CI.** `quick`, except the closing full run: dispatch `R-CMD-check.yaml` on `main` after the merge and wait for green.
 
 - [x] Run the `cran-extrachecks` skill and fix everything it flags.
 - [x] `urlchecker::url_check()`, `spelling::spell_check_package()`.
-- [ ] `R CMD check --as-cran` clean locally; pedrobtz/r-actions r-cmd-check green on main.
 - [x] Confirm CRAN-safety (§10): no network, no Python, fixture-only scenario assertions, inventory tests on fixtures only.
 - [x] `cran-comments.md`: new release; test environments; network access only on explicit `cloud = TRUE`, 1 s timeout, never in checks.
 - [x] `Version: 0.1.0`, final `NEWS.md`.
-- [ ] `devtools::submit_cran()`; confirm maintainer email.
-- [ ] After acceptance: tag `v0.1.0`, GitHub release, bump to `0.1.0.9000`, open the 0.2.0 milestone from the deferred column.
+- [ ] Gate the `live.yaml` jobs on `changes.yml`, so a documentation-only pull request skips them (#15).
+- [ ] Full profile dispatched on `main` (`gh workflow run R-CMD-check.yaml --ref main`) and green.
+- [ ] `pkg-universe`: registry entry building `main`; the build on pedrobtz.r-universe.dev reports `Version` 0.1.0 with no `ERROR` or `FAIL` on Linux, macOS or Windows x86_64.
 
-**Done when:** zufax 0.1.0 is on CRAN.
+**Done when:** zufax 0.1.0 is served from `main` on r-universe. No tag, release or `.9000` bump: those come at the CRAN submission, with `devtools::submit_cran()` and the maintainer's confirmation of the address.
 
-**Progress (2026-10-01):** cran-extrachecks done (Description expands 'cgroup', README has the CRAN install line, `Language: en-US`, US spellings, `inst/WORDLIST`), `urlchecker` clean, spelling clean, `R CMD check --as-cran` 0 errors / 0 warnings, version 0.1.0, `cran-comments.md` written. **Waiting on the maintainer:** the CRAN submission itself.
+**Progress (2026-12-23):** cran-extrachecks done (Description expands 'cgroup', README has the CRAN install line, `Language: en-US`, US spellings, `inst/WORDLIST`), `urlchecker` clean, spelling clean, `R CMD check --as-cran` 0 errors / 0 warnings on 2026-10-01, version 0.1.0, `cran-comments.md` written.
 
 ---
 
