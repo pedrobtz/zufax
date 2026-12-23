@@ -20,11 +20,11 @@ a snapshot. Printing it gives a summary:
 f <- facts()
 f
 #> <zufax facts>
-#> os       Ubuntu 24.04
+#> os       Ubuntu 26.04
 #> runs in  no container
-#> runs on  vm (hyperv), cloud azure
+#> runs on  vm (aws-nitro), cloud aws
 #> cpu      host 4 | effective 4
-#> memory   host 15.6G | available 14.1G
+#> memory   host 15.3G | available 13.5G
 #> runtime  R 4.6.2
 #> Use facts_df() for every fact with its status and source.
 ```
@@ -48,7 +48,7 @@ f[["cpu.host"]]
 #> $sockets
 #> [1] 1
 f[["memory.effective.limit"]]
-#> [1] 16760348672
+#> [1] 16463372288
 ```
 
 Nothing is read until you ask for it, and each fact is read once per
@@ -113,7 +113,7 @@ takes the smallest of:
 effective_cores()
 #> [1] 4
 effective_memory()
-#> [1] 16760348672
+#> [1] 16463372288
 ```
 
 [`effective_memory()`](https://pedrobtz.github.io/zufax/reference/effective_cores.md)
@@ -202,7 +202,7 @@ facts_json(namespaces = "cgroup", pretty = TRUE)
 #>     "mountpoint": "/sys/fs/cgroup",
 #>     "namespaced": false,
 #>     "pids": {
-#>       "max": 17436
+#>       "max": 16765
 #>     }
 #>   }
 #> }

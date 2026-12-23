@@ -53,9 +53,9 @@ for the same information as a data frame.
 facts_json(namespaces = "cpu", pretty = TRUE)
 #> {
 #>   "cpu": {
-#>     "model": "AMD EPYC 9V74 80-Core Processor",
-#>     "vendor": "AMD",
-#>     "flags": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflush", "mmx", "fxsr", "sse", "sse2", "ht", "syscall", "nx", "mmxext", "fxsr_opt", "pdpe1gb", "rdtscp", "lm", "constant_tsc", "rep_good", "nopl", "xtopology", "tsc_reliable", "nonstop_tsc", "cpuid", "extd_apicid", "aperfmperf", "tsc_known_freq", "pni", "pclmulqdq", "ssse3", "fma", "cx16", "pcid", "sse4_1", "sse4_2", "movbe", "popcnt", "aes", "xsave", "avx", "f16c", "rdrand", "hypervisor", "lahf_lm", "cmp_legacy", "svm", "cr8_legacy", "abm", "sse4a", "misalignsse", "3dnowprefetch", "osvw", "topoext", "vmmcall", "fsgsbase", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "avx512f", "avx512dq", "rdseed", "adx", "smap", "avx512ifma", "clflushopt", "clwb", "avx512cd", "sha_ni", "avx512bw", "avx512vl", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "user_shstk", "avx512_bf16", "clzero", "xsaveerptr", "rdpru", "arat", "npt", "nrip_save", "tsc_scale", "vmcb_clean", "flushbyasid", "decodeassists", "pausefilter", "pfthreshold", "v_vmsave_vmload", "avx512vbmi", "umip", "avx512_vbmi2", "gfni", "vaes", "vpclmulqdq", "avx512_vnni", "avx512_bitalg", "avx512_vpopcntdq", "rdpid", "fsrm"],
+#>     "model": "Intel(R) Xeon(R) 6975P-C",
+#>     "vendor": "Intel",
+#>     "flags": ["fpu", "vme", "de", "pse", "tsc", "msr", "pae", "mce", "cx8", "apic", "sep", "mtrr", "pge", "mca", "cmov", "pat", "pse36", "clflush", "mmx", "fxsr", "sse", "sse2", "ss", "ht", "syscall", "nx", "pdpe1gb", "rdtscp", "lm", "constant_tsc", "arch_perfmon", "rep_good", "nopl", "xtopology", "nonstop_tsc", "cpuid", "aperfmperf", "tsc_known_freq", "pni", "pclmulqdq", "monitor", "vmx", "ssse3", "fma", "cx16", "pdcm", "pcid", "sse4_1", "sse4_2", "x2apic", "movbe", "popcnt", "tsc_deadline_timer", "aes", "xsave", "avx", "f16c", "rdrand", "hypervisor", "lahf_lm", "abm", "3dnowprefetch", "cpuid_fault", "ssbd", "ibrs", "ibpb", "stibp", "ibrs_enhanced", "tpr_shadow", "flexpriority", "ept", "vpid", "ept_ad", "fsgsbase", "tsc_adjust", "bmi1", "avx2", "smep", "bmi2", "erms", "invpcid", "avx512f", "avx512dq", "rdseed", "adx", "smap", "avx512ifma", "clflushopt", "clwb", "avx512cd", "sha_ni", "avx512bw", "avx512vl", "xsaveopt", "xsavec", "xgetbv1", "xsaves", "avx_vnni", "avx512_bf16", "wbnoinvd", "ida", "arat", "vnmi", "avx512vbmi", "umip", "pku", "ospke", "waitpkg", "avx512_vbmi2", "gfni", "vaes", "vpclmulqdq", "avx512_vnni", "avx512_bitalg", "tme", "avx512_vpopcntdq", "rdpid", "bus_lock_detect", "cldemote", "movdiri", "movdir64b", "md_clear", "serialize", "amx_bf16", "avx512_fp16", "amx_tile", "amx_int8", "flush_l1d", "arch_capabilities"],
 #>     "isa_level": "x86-64-v4",
 #>     "host": {
 #>       "logical": 4,
@@ -64,16 +64,16 @@ facts_json(namespaces = "cpu", pretty = TRUE)
 #>     },
 #>     "affinity": 4,
 #>     "load": {
-#>       "1min": 1.02,
-#>       "5min": 0.41,
-#>       "15min": 0.15
+#>       "1min": 1.25,
+#>       "5min": 0.56,
+#>       "15min": 0.23
 #>     },
 #>     "cgroup": {
 #>       "quota": "Inf",
 #>       "cpuset": 4,
 #>       "weight": 100,
 #>       "pressure": {
-#>         "some": 0.01,
+#>         "some": 0.96,
 #>         "full": 0
 #>       }
 #>     },
