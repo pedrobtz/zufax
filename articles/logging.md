@@ -11,12 +11,12 @@ once per session, and each call reads three small files on Linux (about
 library(zufax)
 u <- usage()
 u
-#> cpu=1.5/4 mem=4.1G/15.3G(27%) rss=116.3M
+#> cpu=1.4/4 mem=4.1G/15.6G(26%) rss=117.3M
 unclass(u)
 #>          time   cpu_process    cpu_cgroup cpu_throttled     cpu_limit 
-#>  1.797995e+09  1.455046e+00            NA            NA  4.000000e+00 
+#>  1.798356e+09  1.391576e+00            NA            NA  4.000000e+00 
 #>       mem_rss    mem_cgroup     mem_limit       mem_pct 
-#>  1.219461e+08  4.438041e+09  1.646337e+10  2.695706e-01
+#>  1.229824e+08  4.370272e+09  1.675939e+10  2.607655e-01
 ```
 
 [`usage_line()`](https://pedrobtz.github.io/zufax/reference/usage.md)

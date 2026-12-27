@@ -14,7 +14,7 @@ f <- facts("packages")
 f[["packages.system.manager"]]
 #> [1] "dpkg"
 f[["packages.system.count"]]
-#> [1] 1487
+#> [1] 1481
 head(f[["packages.r"]][, c("name", "version", "source")])
 #>        name version   source
 #> 1   askpass   1.2.1 standard

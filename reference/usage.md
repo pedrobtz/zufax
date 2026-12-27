@@ -81,7 +81,7 @@ fields are always `NA`.
 
 ``` r
 usage()
-#> cpu=0.7/4 mem=4G/15.3G(26%) rss=155.2M
+#> cpu=0.5/4 mem=3.9G/15.6G(25%) rss=155.1M
 message("step done ", usage_line())
-#> step done cpu=1/4 thr=0% mem=4G/15.3G(26%) rss=155.2M
+#> step done cpu=0.6/4 thr=0% mem=3.9G/15.6G(25%) rss=155.1M
 ```
